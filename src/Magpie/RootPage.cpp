@@ -185,11 +185,9 @@ void RootPage::NavigationView_SelectionChanged(
 
 		IInspectable tag = selectedItem.try_as<MUXC::NavigationViewItem>().Tag();
 		if (tag) {
-			hstring tagStr = unbox_value<hstring>(tag);
+			hstring tagStr = unbox_value_or<hstring>(tag, hstring());
 			Interop::TypeName typeName;
-			if (tagStr == L"Home") {
-				typeName = xaml_typename<HomePage>();
-			} else if (tagStr == L"ScalingModes") {
+			if (tagStr == L"ScalingModes") {
 				typeName = xaml_typename<ScalingModesPage>();
 			} else if (tagStr == L"About") {
 				typeName = xaml_typename<AboutPage>();
@@ -271,6 +269,10 @@ void RootPage::NavigationView_ItemInvoked(MUXC::NavigationView const&, MUXC::Nav
 
 void RootPage::ComboBox_DropDownOpened(IInspectable const& sender, IInspectable const&) const {
 	ControlHelper::ComboBox_DropDownOpened(sender);
+}
+
+void RootPage::ComboBox_DropDownClosed(IInspectable const& sender, IInspectable const&) const {
+	ControlHelper::ComboBox_DropDownClosed(sender);
 }
 
 void RootPage::NewProfileConfirmButton_Click(IInspectable const&, RoutedEventArgs const&) {
